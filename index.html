@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Christmas Surprise</title>
+    <style>
+        /* CSS STYLING */
+        body {
+            background: radial-gradient(circle, #1a2a6c, #b21f1f, #fdbb2d);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Palatino', 'Georgia', serif;
+            margin: 0;
+        }
+
+        /* Snowflakes */
+        .snowflake {
+            position: absolute;
+            top: -20px;
+            color: white;
+            font-size: 1.2em;
+            user-select: none;
+            pointer-events: none;
+            z-index: 10;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+
+        /* Gift Box Container */
+        .gift-container {
+            position: relative;
+            cursor: pointer;
+            z-index: 5;
+            text-align: center;
+        }
+
+        .instruction {
+            color: white;
+            margin-top: 20px;
+            font-style: italic;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+
+        /* The Box Graphics */
+        .gift-box {
+            width: 150px;
+            height: 150px;
+            background-color: #d44;
+            position: relative;
+            margin: 0 auto;
+            border-radius: 5px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        /* The Ribbon */
+        .gift-box::before {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 100%;
+            background: #ffd700; /* Gold ribbon */
+            left: 60px;
+        }
+
+        .lid {
+            width: 170px;
+            height: 40px;
+            background-color: #e44;
+            position: absolute;
+            top: -20px;
+            left: -10px;
+            border-radius: 5px;
+            z-index: 10;
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
+
+        /* The Lid's Ribbon */
+        .lid::before {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 100%;
+            background: #ffd700;
+            left: 70px;
+        }
+
+        /* Revealed Message Card */
+        .message-card {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: #fffcf2;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            width: 300px;
+            z-index: 1;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid #ffd700;
+        }
+
+        .message-card h1 { color: #b21f1f; margin-bottom: 10px; }
+        .message-card p { color: #333; line-height: 1.6; font-size: 1.1em; }
+        .signature { margin-top: 20px; font-weight: bold; color: #b21f1f; }
+
+        /* Animation Classes */
+        .gift-container.open .lid {
+            transform: translateY(-150px) rotate(-15deg);
+            opacity: 0;
+        }
+
+        .gift-container.open .message-card {
+            transform: translate(-50%, -50%) scale(1);
+            z-index: 20;
+        }
+
+        .gift-container.open .instruction {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gift-container" id="giftWrapper">
+        <div class="gift-box">
+            <div class="lid"></div>
+        </div>
+        <p class="instruction">Tap to open your gift...</p>
+        
+        <div class="message-card">
+            <h1>Merry Christmas! 🎄</h1>
+            <p>To my beautiful girlfriend,</p>
+            <p>You are the greatest gift I have ever received. Thank you for making every moment feel like magic.</p>
+            <p class="signature">With all my love, <br>your own Daniel</p>
+            
+        </div>
+    </div>
+
+    <script>
+        /* JAVASCRIPT FOR SNOW AND INTERACTION */
+        
+        // 1. Create falling snowflakes
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.innerHTML = '❄';
+            
+            // Randomize position and speed
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            snowflake.style.animationDuration = Math.random() * 3 + 2 + 's'; 
+            snowflake.style.opacity = Math.random();
+            snowflake.style.fontSize = Math.random() * 1.5 + 0.5 + 'em';
+            
+            document.body.appendChild(snowflake);
+
+            // Remove snowflake after it falls
+            setTimeout(() => {
+                snowflake.remove();
+            }, 5000);
+        }
+
+        // Generate snow every 150ms
+        setInterval(createSnowflake, 150);
+
+        // 2. Handle Opening the Gift
+        const wrapper = document.getElementById('giftWrapper');
+        wrapper.addEventListener('click', function() {
+            this.classList.toggle('open');
+        });
+    </script>
+</body>
+</html>
